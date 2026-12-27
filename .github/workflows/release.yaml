@@ -56,7 +56,7 @@ jobs:
         run: |
           set -e
           echo "$HARBOR_PASSWORD" \
-            | helm registry login "oci://${HARBOR_URL}/charts" \
+            | helm registry login "${HARBOR_URL}" \
               -u "$HARBOR_USERNAME" \
               --password-stdin
 
