@@ -122,7 +122,7 @@ jobs:
       - name: Create GitHub release
         if: steps.prep.outputs.changes == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.prep.outputs.new_tag }}"
           gh release create "$TAG" --generate-notes
